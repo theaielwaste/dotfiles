@@ -93,7 +93,7 @@ zig = "latest"
 # CLI Tools
 atuin = "latest"
 bat = "latest"
-codex = "0.170.0"
+codex = "0.174.0"
 # corralctl, passmcp, and draft — the AI Ecosystem & Governance Suite,
 # managed and updated globally via mise (`github:sebastienrousseau/...`).
 "github:sebastienrousseau/corralctl" = { version = "0.0.66", minimum_release_age = "0s" }
@@ -137,7 +137,7 @@ minisign = "0.12"
 # executable"), which silently breaks `dot doctor`'s startup benchmark.
 # It's provided natively by Brewfile.cli (arm64) and by Linux package
 # managers instead.
-"aqua:ollama/ollama" = "0.40.21"
+"aqua:ollama/ollama" = "0.40.22"
 "aqua:Nukesor/pueue/pueue" = "4.0.4"
 "aqua:Nukesor/pueue/pueued" = "4.0.4"
 wasmtime = "50.0.2"
