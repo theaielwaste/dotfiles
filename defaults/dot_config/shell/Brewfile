@@ -131,15 +131,12 @@ if OS.mac?
   # -------------------------------------------------------------------------
 
   # Terminals
-  cask "warp"
-  cask "iterm2"
 
   # Editors & IDEs
   cask "visual-studio-code"
   cask "zed"
 
   # Browsers
-  cask "google-chrome"
 
   # Productivity
   cask "raycast"
@@ -177,7 +174,6 @@ if OS.mac?
   cask "dropbox"
 
   # Communication
-  cask "zoom"
 
   # Backup
   cask "carbon-copy-cloner"
