@@ -10,6 +10,7 @@
 # -----------------------------------------------------------------------------
 tap "homebrew/bundle"
 tap "homebrew/services"
+tap "macterm/tap"
 
 # -----------------------------------------------------------------------------
 # Core Utilities (Cross-Platform)
@@ -131,6 +132,7 @@ if OS.mac?
   # -------------------------------------------------------------------------
 
   # Terminals
+  cask "macterm/tap/macterm"
 
   # Editors & IDEs
   cask "visual-studio-code"
