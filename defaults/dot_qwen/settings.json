@@ -1,0 +1,27 @@
+{
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "qwen3.5:4b",
+        "name": "Qwen on NAS",
+        "baseUrl": "http://192.168.4.4:11434/v1",
+        "envKey": "OLLAMA_API_KEY"
+      }
+    ]
+  },
+  "env": {
+    "OLLAMA_API_KEY": "ollama"
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "qwen3.5:4b"
+  },
+  "$version": 4,
+  "ui": {
+    "autoModeAcknowledged": true
+  }
+}
