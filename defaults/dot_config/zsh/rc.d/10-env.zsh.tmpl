@@ -40,3 +40,5 @@ export FNM_MULTISHELL_PATH="${FNM_MULTISHELL_PATH:-${XDG_RUNTIME_DIR}/fnm_multis
 if [[ ! -d "${FNM_MULTISHELL_PATH}" ]]; then
   mkdir -p "${FNM_MULTISHELL_PATH}" 2>/dev/null || true
 fi
+
+[[ -z "$SHELL" ]] && export SHELL=/opt/homebrew/bin/zsh
