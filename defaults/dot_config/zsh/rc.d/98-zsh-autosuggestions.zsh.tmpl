@@ -1,0 +1,16 @@
+{{- if eq .chezmoi.os "darwin" }}
+# zsh-autosuggestions (load after zsh-autocomplete)
+if [[ "${DOTFILES_FAST:-0}" != "1" ]] && [[ "${DOTFILES_ULTRA_FAST:-0}" != "1" ]]; then
+  () {
+    local brew_prefix=""
+    if [[ -x /opt/homebrew/bin/brew ]]; then
+      brew_prefix="/opt/homebrew"
+    elif [[ -x /usr/local/bin/brew ]]; then
+      brew_prefix="/usr/local"
+    fi
+    if [[ -n "$brew_prefix" && -f "$brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+      source "$brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    fi
+  }
+fi
+{{- end }}

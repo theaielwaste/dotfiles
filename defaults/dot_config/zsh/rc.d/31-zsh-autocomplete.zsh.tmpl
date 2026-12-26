@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "darwin" }}
+# zsh-autocomplete initializes the completion system itself
+if [[ "${DOTFILES_FAST:-0}" != "1" ]] && [[ "${DOTFILES_ULTRA_FAST:-0}" != "1" ]]; then
+  () {
+    local brew_prefix=""
+    if [[ -x /opt/homebrew/bin/brew ]]; then
+      brew_prefix="/opt/homebrew"
+    elif [[ -x /usr/local/bin/brew ]]; then
+      brew_prefix="/usr/local"
+    fi
+    if [[ -n "$brew_prefix" && -f "$brew_prefix/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh" ]]; then
+      source "$brew_prefix/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
+      _dotfiles_del_preexec _deferred_compinit
+      _dotfiles_del_precmd _deferred_compinit
+    fi
+  }
+fi
+{{- end }}

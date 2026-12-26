@@ -1,200 +1,280 @@
-# =============================================================================
-# Brewfile - Unified Cross-Platform Package Management
-# Optimized for performance and development workflows
-# =============================================================================
-# Usage: brew bundle --file=~/.config/shell/Brewfile
-# =============================================================================
-
-# -----------------------------------------------------------------------------
-# Taps
-# -----------------------------------------------------------------------------
-tap "homebrew/bundle"
-tap "homebrew/services"
+tap "0x1b2c/veil", trusted: true
+tap "anthropics/tap", trusted: true
 tap "macterm/tap"
-
-# -----------------------------------------------------------------------------
-# Core Utilities (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "git"
-brew "chezmoi"
-brew "jq"
-brew "yq"
-brew "ripgrep"
-brew "fd"
-brew "fzf"
+tap "otuerk/sidebar", trusted: true
+tap "sebastienrousseau/tap", trusted: true
+tap "vfedoroff/tap", trusted: true
+# Time-sharing supercomputer built on GitHub Actions
+brew "actions-batch"
+# Improved shell history for zsh, bash, fish and nushell
+brew "atuin", restart_service: :changed
+# Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
-brew "eza"
-brew "dust"
+# Yet another cross-platform graphical process/system monitor
+brew "bottom"
+# New way to see and navigate directory trees
+brew "broot"
+# Create and view interactive cheat sheets for *nix commands
+brew "cheat"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
+# Human-friendly and fast alternative to cut and (sometimes) awk
+brew "choose-rust"
+# Power of curl, ease of use of httpie
+brew "curlie"
+# POSIX-compliant descendant of NetBSD's ash (the Almquist SHell)
+brew "dash-shell"
+# Command-line DNS Client for Humans
+brew "doggo"
+# Disk Usage/Free Utility - a better 'df' alternative
 brew "duf"
-brew "tree"
-brew "trash"
-brew "rename"
-
-# -----------------------------------------------------------------------------
-# Shell & Prompt (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "zsh"
-brew "starship"
-brew "zoxide"
-brew "atuin"
-brew "direnv"
-
-# -----------------------------------------------------------------------------
-# Development (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "neovim"
-brew "vim"
-brew "tmux"
-brew "lazygit"
-brew "git-delta"
-brew "git-absorb"                # Auto-create fixup commits
-brew "gh"
-brew "glab"
-brew "shellcheck"
-brew "shfmt"
-
-# -----------------------------------------------------------------------------
-# Languages & Runtimes (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "uv"                      # Fast Python package manager
-brew "go"
-
-# -----------------------------------------------------------------------------
-# Lua (for Neovim) (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "lua"
-brew "luajit"
-brew "luarocks"
-brew "stylua"
-
-# -----------------------------------------------------------------------------
-# System Monitoring (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "btop"
-brew "procs"
-brew "gping"
-brew "hyperfine"
-brew "fastfetch"
-
-# -----------------------------------------------------------------------------
-# Security & Encryption (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "age"
-brew "gnupg"
-brew "git-crypt"
-brew "mkcert"
-brew "lynis"
-
-# -----------------------------------------------------------------------------
-# AI & LLM Tools (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "ollama"
-brew "aichat"
-brew "mods"
-brew "fabric-ai"
-
-# -----------------------------------------------------------------------------
-# File & Text Processing (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "hexyl"
-brew "glow"
-brew "gum"
-brew "tlrc"
-brew "imagemagick"
+# More intuitive version of du in rust
+brew "dust"
+# Modern, maintained replacement for ls
+brew "eza"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-
-# -----------------------------------------------------------------------------
-# Networking (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "curl"
-brew "wget"
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
+# Plugin manager for the Fish shell
+brew "fisher"
+# Fast and simple Node.js version manager
+brew "fnm"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
+# Audit git repos for secrets
+brew "gitleaks"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.15"
+# Alternative to top/htop
+brew "glances"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
+# Ping, but with a graph
+brew "gping"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# System monitoring dashboard for terminal
+brew "gtop"
+# User-friendly cURL replacement (command-line HTTP client)
 brew "httpie"
-brew "mtr"
-
-# -----------------------------------------------------------------------------
-# Archive & Compression (Cross-Platform)
-# -----------------------------------------------------------------------------
-brew "p7zip"
-brew "unar"
-brew "sevenzip"
-
-# =============================================================================
-# macOS Only
-# =============================================================================
-if OS.mac?
-  # macOS Specific CLI Tools
-  brew "mas"                   # Mac App Store CLI
-  brew "duti"                  # Default app handler
-  brew "pinentry-mac"          # GPG pinentry for macOS
-
-  # -------------------------------------------------------------------------
-  # GUI Applications (Casks) - macOS Only
-  # -------------------------------------------------------------------------
-
-  # Terminals
-  cask "macterm/tap/macterm"
-
-  # Editors & IDEs
-  cask "visual-studio-code"
-  cask "zed"
-
-  # Browsers
-
-  # Productivity
-  cask "raycast"
-  cask "cleanmymac"
-  cask "cleanshot"
-  cask "copyclip"
-  cask "pdf-squeezer"
-  cask "imageoptim"
-  cask "the-unarchiver"
-  cask "betterzip"
-
-  # System Utilities
-  cask "karabiner-elements"
-  cask "secretive"
-  cask "aldente"
-  cask "topnotch"
-  cask "little-snitch"
-
-  # Development
-  cask "github"
-  cask "devutils"
-  cask "1password-cli"
-
-  # AI Tools
-  cask "claude-code"
-
-  # Design
-  cask "colorsnapper"
-  cask "sketch"
-
-  # Media
-  cask "vlc"
-
-  # Cloud & Sync
-  cask "dropbox"
-
-  # Communication
-
-  # Backup
-  cask "carbon-copy-cloner"
-
-  # Fonts
-  cask "font-meslo-lg-nerd-font"
-  cask "font-victor-mono"
-  cask "font-roboto-mono-for-powerline"
-
-  # Optional: LaTeX (large ~4GB, uncomment if needed)
-  # cask "mactex"
-end
-
-# =============================================================================
-# Linux / WSL
-# =============================================================================
-if OS.linux?
-  # Universal updater (also useful on Linux/WSL)
-
-  # Linux-specific GPG pinentry
-  brew "pinentry"
-end
+# Command-line benchmarking tool
+brew "hyperfine"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Handy way to save and run project-specific commands
+brew "just"
+# Kubernetes CLI To Manage Your Clusters In Style!
+brew "k9s"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Clone of ls with colorful output, file type icons, and more
+brew "lsd"
+# Fly through your shell history
+brew "mcfly"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# Incremental parsing library
+brew "tree-sitter"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# No Nonsense Neovim Client in Rust
+brew "neovide"
+# Modern shell for the GitHub era
+brew "nushell"
+# Create, run, and share large language models (LLMs)
+brew "ollama", restart_service: :changed
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# AI coding agent, built for the terminal
+brew "opencode"
+# Development kit for the Java programming language
+brew "openjdk"
+# Command-line shell and scripting language
+brew "powershell"
+# Modern replacement for ps written in Rust
+brew "procs"
+# Python version management
+brew "pyenv"
+# Intuitive find & replace CLI
+brew "sd"
+# Cross-shell prompt for astronauts
+brew "starship"
+# Official tldr client written in Rust
+brew "tlrc"
+# Terminal multiplexer
+brew "tmux"
+# Parser generator tool
+brew "tree-sitter-cli"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Network analyzer and capture tool - without graphical user interface
+brew "wireshark"
+# Friendly and fast tool for sending HTTP requests
+brew "xh"
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# UNIX shell (command interpreter)
+brew "zsh"
+# Real-time type-ahead completion for Zsh
+brew "zsh-autocomplete"
+# Auto-close and delete matching delimiters in zsh
+brew "zsh-autopair"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Additional completion definitions for zsh
+brew "zsh-completions"
+# Feature-rich Syntax Highlighting for Zsh
+brew "zsh-f-sy-h"
+# Feature-rich syntax highlighting for Zsh
+brew "zsh-fast-syntax-highlighting"
+# Zsh port of Fish shell's history search
+brew "zsh-history-substring-search"
+# Zsh curses-based tools, e.g. multi-word history searcher
+brew "zsh-navigation-tools"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# System clipboard key bindings for Zsh Line Editor with vi mode
+brew "zsh-system-clipboard"
+# ZSH plugin that reminds you to use existing aliases for commands you just typed
+brew "zsh-you-should-use"
+# Debugger for zsh
+brew "zshdb"
+# Inline Zsh history search widget replacing Ctrl+R
+brew "zshireki"
+# Interactive file transfers over SSH
+brew "zssh"
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
+# Command-line interface for 1Password
+cask "1password-cli"
+# Image editing and design software
+cask "affinity"
+# CLI for the Claude Platform
+cask "anthropics/tap/ant", trusted: true
+# Online gaming platform
+cask "battle-net"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# Anthropic's AI agent desktop app
+cask "claude-duet"
+# Menu bar status indicator for Claude Code
+cask "claude-status-bar"
+# Screen capturing tool
+cask "cleanshot"
+# Two-pane file manager
+cask "cmdr"
+# Multi-language programming editor
+cask "coderunner"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Download and manage your addons and mods
+cask "curseforge"
+# Coding agent with Devin Cloud integration
+cask "devin-cli"
+# Agentic IDE with AI agent command center
+cask "devin-desktop"
+# Voice and text chat software
+cask "discord"
+# Fira Code patched with Nerd Fonts developer icons
+cask "font-fira-code-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
+# Monospaced coding font with CJK glyphs and Nerd Fonts icons
+cask "font-maple-mono-nf-cn"
+# Monaspace coding typefaces patched with Nerd Fonts icons
+cask "font-monaspace-nf"
+# Source Code Pro patched with Nerd Fonts developer icons
+cask "font-sauce-code-pro-nerd-font"
+# San Francisco Mono with programming ligatures and Nerd Fonts icons
+cask "font-sf-mono-nerd-font-ligaturized"
+# Zed Mono patched with Nerd Fonts developer icons
+cask "font-zed-mono-nerd-font"
+# Finder replacement and FTP, SFTP, WebDAV and Amazon s3 client
+cask "forklift"
+# Desktop client for GitHub repositories
+cask "github"
+# AI teammates that work across your apps and tools
+cask "grok-bot"
+# Extensible coding agent for the terminal
+cask "grok-build"
+# Desktop automation application
+cask "hammerspoon"
+# Desktop client for Hermes Agent
+cask "hermes-conduit"
+# Free and open-source media player
+cask "iina"
+# Enable generative AI features in iTerm2
+cask "itermai"
+# File archiver
+cask "keka"
+# Host-based application firewall
+cask "little-snitch"
+# Native terminal built with SwiftUI and libghostty
+cask "macterm/tap/macterm", trusted: true
+# Add more gestures for Trackpad and Magic Mouse
+cask "multitouch"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# Utility to uninstall apps and remove leftover files from old/uninstalled apps
+cask "pearcleaner"
+# Control your tools with a few keystrokes
+cask "raycast"
+# Window snapping tool
+cask "rectangle-pro"
+# Batch file renamer application
+cask "renamer"
+# Tool for managing the OpenSSH ssh client configuration file
+cask "ssh-config-editor"
+# Video game digital distribution service
+cask "steam"
+# Text editor for code, markup and prose
+cask "sublime-text"
+# Sync and backup service to Synology NAS drives
+cask "synology-drive"
+# Terminal emulator, SSH and serial client
+cask "tabby"
+# A Neovim GUI built for efficiency, not for cool (claims file associations)
+cask "0x1b2c/veil/veil-default-editor"
+# Open-source code editor
+cask "visual-studio-code"
+# Web browser with built-in email client focusing on customization and control
+cask "vivaldi"
+# Rust-based terminal
+cask "warp"
+# GPU-accelerated cross-platform terminal emulator and multiplexer
+cask "wezterm"
+# Voice-to-text dictation with AI-powered auto-editing
+cask "wispr-flow"
+vscode "anthropic.claude-code"
+vscode "christian-kohler.path-intellisense"
+vscode "davidanson.vscode-markdownlint"
+vscode "esbenp.prettier-vscode"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-toolsai.jupyter"
+vscode "ms-toolsai.jupyter-keymap"
+vscode "ms-toolsai.jupyter-renderers"
+vscode "ms-toolsai.vscode-jupyter-cell-tags"
+vscode "ms-toolsai.vscode-jupyter-slideshow"
+vscode "ms-vscode-remote.remote-containers"
+vscode "ms-vscode.sublime-keybindings"
+vscode "tamasfe.even-better-toml"
+vscode "yzhang.markdown-all-in-one"
+npm "@vonage/cli"

@@ -39,10 +39,23 @@ _dotfiles_zinit_init() {
   # Load Zsh Plugins (Turbo mode - deferred loading, pinned to stable releases)
   zinit ice wait lucid ver"0.8.0"
   zinit light zsh-users/zsh-syntax-highlighting
-  zinit ice wait lucid ver"v0.7.1" atload"_zsh_autosuggest_start"
-  zinit light zsh-users/zsh-autosuggestions
-  zinit ice wait lucid ver"0.35.0" blockf atpull"zinit creinstall -q ."
-  zinit light zsh-users/zsh-completions
+  local _brew_zsh=""
+  if [[ "$OSTYPE" == darwin* ]]; then
+    if [[ -x /opt/homebrew/bin/brew ]]; then
+      _brew_zsh="/opt/homebrew"
+    elif [[ -x /usr/local/bin/brew ]]; then
+      _brew_zsh="/usr/local"
+    fi
+  fi
+
+  if [[ -z "$_brew_zsh" || ! -f "$_brew_zsh/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    zinit ice wait lucid ver"v0.7.1" atload"_zsh_autosuggest_start"
+    zinit light zsh-users/zsh-autosuggestions
+  fi
+  if [[ -z "$_brew_zsh" || ! -d "$_brew_zsh/share/zsh-completions" ]]; then
+    zinit ice wait lucid ver"0.35.0" blockf atpull"zinit creinstall -q ."
+    zinit light zsh-users/zsh-completions
+  fi
 }
 
 # Defer Zinit init for faster first prompt (opt-out by setting DOTFILES_DEFER_ZINIT=0)
