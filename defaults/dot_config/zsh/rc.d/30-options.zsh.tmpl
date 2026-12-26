@@ -20,7 +20,7 @@ setopt PUSHD_IGNORE_DUPS
 setopt PUSHD_SILENT
 setopt NO_BEEP
 
-bindkey -v
+bindkey -e
 
 # Fix: prevent auto-indent when pasting multi-line content (vi mode)
 autoload -Uz bracketed-paste-magic
@@ -29,10 +29,10 @@ zle -N bracketed-paste bracketed-paste-magic
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
-bindkey -M viins "^[[A" up-line-or-beginning-search
-bindkey -M viins "^[[B" down-line-or-beginning-search
-bindkey -M viins "^P" up-line-or-beginning-search
-bindkey -M viins "^N" down-line-or-beginning-search
+bindkey -M emacs "^[[A" up-line-or-beginning-search
+bindkey -M emacs "^[[B" down-line-or-beginning-search
+bindkey -M emacs "^P" up-line-or-beginning-search
+bindkey -M emacs "^N" down-line-or-beginning-search
 
 {{- if eq .chezmoi.os "darwin" }}
 # Homebrew completion directories
@@ -229,13 +229,13 @@ fi
 
 # Explicit fzf bindings (fallback if not already set by fzf)
 if [[ "${DOTFILES_FAST:-0}" != "1" ]] && [[ "${DOTFILES_ULTRA_FAST:-0}" != "1" ]] && command -v fzf >/dev/null; then
-  bindkey -M viins -s '^T' 'fzf^M'
+  bindkey -M emacs -s '^T' 'fzf^M'
   # Ctrl+R searches history: fzf's widget when its key bindings loaded,
   # zsh's own search otherwise. atuin, when installed, rebinds it later.
   if (( ${+widgets[fzf-history-widget]} )); then
-    bindkey -M viins '^R' fzf-history-widget
+    bindkey -M emacs '^R' fzf-history-widget
   else
-    bindkey -M viins '^R' history-incremental-search-backward
+    bindkey -M emacs '^R' history-incremental-search-backward
   fi
 fi
 
