@@ -35,3 +35,29 @@ upall() {
 
   echo "\n✅ All updates complete!"
 }
+# p: one-shot AI query. Examples: `p whats 2 + 2`, `p kubectl secret decode grafana`
+# Smart dispatch: if the answer looks like a runnable command, pre-type it into
+# the next prompt (print -z). Otherwise print to stdout. Math/facts get printed,
+# commands get queued for you to review and press Enter.
+p() {
+  emulate -L zsh
+  setopt NO_GLOB
+  if [ $# -eq 0 ]; then
+    echo "usage: p <question or task>" >&2
+    return 1
+  fi
+  local out
+  out=$(pi -p --no-session --append-system-prompt 'Answer in ONE line. No preamble, no explanation, no markdown, no code fences. For shell/kubectl/git/etc requests output only the command. For factual or math questions output only the answer.' "$*" \
+        | tr -d '\000-\037' \
+        | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+  if [ -z "$out" ]; then
+    return 1
+  fi
+  local first="${out%% *}"
+  if [[ "$first" == [a-zA-Z_]* ]] && whence -p "$first" >/dev/null 2>&1; then
+    print -z -- "$out"
+  else
+    print -r -- "$out"
+  fi
+}
+alias p='noglob p'
