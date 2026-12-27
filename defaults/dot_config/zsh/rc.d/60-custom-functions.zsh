@@ -47,7 +47,7 @@ p() {
     return 1
   fi
   local out
-  out=$(pi -p --no-session --append-system-prompt 'Answer in ONE line. No preamble, no explanation, no markdown, no code fences. For shell/kubectl/git/etc requests output only the command. For factual or math questions output only the answer.' "$*" \
+  out=$(command claude -p --no-session-persistence --append-system-prompt 'Answer in ONE line. No preamble, no explanation, no markdown, no code fences. For shell/kubectl/git/etc requests output only the command. For factual or math questions output only the answer.' "$*" \
         | tr -d '\000-\037' \
         | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
   if [ -z "$out" ]; then
