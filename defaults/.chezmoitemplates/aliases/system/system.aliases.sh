@@ -7,7 +7,6 @@
 
 # Shell/runtime helpers
 alias h='history'
-alias p='pwd'
 alias path='echo ${PATH//:/\\n}'
 alias wth='curl -s "wttr.in/?format=3"'
 
