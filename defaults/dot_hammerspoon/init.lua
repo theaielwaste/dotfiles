@@ -69,3 +69,6 @@ spoon.Caffeine:start()
 -- DockFollow Spoon
 hs.loadSpoon("DockFollow")
 spoon.DockFollow:start()
+
+-- MSI is the main display only while WoW or Path of Exile 2 runs
+GameDisplay = require("game_display").start()
