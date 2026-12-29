@@ -2,12 +2,10 @@
 
 Drop per-host configs in `~/.ssh/config.d/` as `*.conf`.
 
-Note: `defaults/.chezmoiignore.tmpl` ignores both `.ssh/config` and
-`.ssh/config.d`, so chezmoi deploys neither the generated
-`~/.ssh/config` (from `config.tmpl`, which carries
-`Include ~/.ssh/config.d/*.conf`) nor this directory. Create
-`~/.ssh/config.d/` yourself and make sure your `~/.ssh/config` has that
-`Include` line.
+Note: chezmoi deploys `~/.ssh/config` (from `private_config.tmpl`, which
+carries `Include ~/.ssh/config.d/*.conf`), but
+`defaults/.chezmoiignore.tmpl` ignores this directory. Create
+`~/.ssh/config.d/` yourself.
 
 Example:
 
@@ -20,6 +18,23 @@ Host bastion
 Host internal-*
   ProxyJump bastion
 ```
+
+## Hosts in chezmoi.toml
+
+To have chezmoi write a host into `~/.ssh/config` without committing its
+address or user, add it to `~/.config/chezmoi/chezmoi.toml`. The table name
+is the `Host` pattern and each key is an ssh option:
+
+```toml
+[data.ssh_hosts."bastion bastion.example.com"]
+HostName = "bastion.example.com"
+User = "your_user"
+IdentityFile = "~/.ssh/bastion"
+IdentitiesOnly = "yes"
+```
+
+These hosts come before `config.d` and `Host *`, so their values win.
+Run `chezmoi apply ~/.ssh/config` afterwards.
 
 ---
 

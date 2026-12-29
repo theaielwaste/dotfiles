@@ -7,6 +7,18 @@
 {{-     end -}}
 {{-   end -}}
 {{- end }}
+{{- with get . "ssh_hosts" }}
+# Hosts from [data.ssh_hosts] in this machine's chezmoi.toml. First, because
+# ssh keeps the first value it finds.
+{{-   range $host, $options := . }}
+Host {{ $host }}
+{{-     range $option, $value := $options }}
+  {{ $option }} {{ $value }}
+{{-     end }}
+{{-   end }}
+# Back to every host: an Include below a Host block applies to that host only.
+Host *
+{{- end }}
 {{- if ne .chezmoi.os "windows" }}
 # colima adds this exact line unless it is there; a missing file is skipped.
 Include {{ .chezmoi.homeDir }}/.config/colima/ssh_config
