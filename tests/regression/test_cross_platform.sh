@@ -421,6 +421,35 @@ if [[ $_xp_cz_ok -eq 1 ]]; then
   assert_true '[[ "$xp_ssh_windows" != *colima* ]]' "Windows has no colima Include"
 else _xp_skip "$_xp_cz_skip"; fi
 
+# Hosts set by hand in chezmoi.toml ([data.ssh_hosts.<name>]) reach
+# ~/.ssh/config without entering the repo. ssh keeps the first value it
+# finds, so they must win over config.d and "Host *", and must not leak
+# into any other host.
+xp_hosts='"ssh_hosts":{"box box.example.invalid":{"HostName":"box.example.invalid","User":"fixture","IdentityFile":"~/.ssh/box","IdentitiesOnly":"yes","IdentityAgent":"none"}}'
+_xp_ssh_g() { ssh -G -F "$1" "$2" 2>/dev/null; }
+test_start "platform_ssh_hosts_from_local_data_box"
+if [[ $_xp_cz_ok -eq 0 ]]; then
+  _xp_skip "$_xp_cz_skip"
+elif ! command -v ssh >/dev/null 2>&1; then
+  _xp_skip "ssh not installed"
+else
+  printf '%s\n' "$xp_ssh_linux" >"$_xp_tmp/ssh_plain"
+  _xp_render linux private_dot_ssh/private_config.tmpl "$xp_hosts" >"$_xp_tmp/ssh_hosts"
+  for xp_name in box box.example.invalid; do
+    [[ $xp_name == box ]] || test_start "platform_ssh_hosts_from_local_data_address"
+    xp_got="$(_xp_ssh_g "$_xp_tmp/ssh_hosts" "$xp_name" | grep -E '^(user|hostname|identitiesonly|identityagent) ' | sort | tr '\n' ';')"
+    assert_equals "hostname box.example.invalid;identitiesonly yes;identityagent none;user fixture;" "$xp_got" \
+      "ssh $xp_name uses the locally configured host"
+  done
+  test_start "platform_ssh_hosts_offer_their_key_first"
+  assert_equals "identityfile ~/.ssh/box" "$(_xp_ssh_g "$_xp_tmp/ssh_hosts" box | grep '^identityfile ' | head -1)" \
+    "the host's own key comes before the default key"
+  test_start "platform_ssh_hosts_do_not_leak"
+  xp_plain="$(_xp_ssh_g "$_xp_tmp/ssh_plain" other.example.invalid)"
+  assert_true '[[ -n "$xp_plain" && "$xp_plain" == "$(_xp_ssh_g "$_xp_tmp/ssh_hosts" other.example.invalid)" ]]' \
+    "every other host resolves exactly as it does without ssh_hosts"
+fi
+
 # ═══════════════════════════════════════════════════════════════
 # 6. PACKAGE MANAGERS — multi-distro support
 # ═══════════════════════════════════════════════════════════════
