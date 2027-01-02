@@ -36,7 +36,11 @@ end
 local msi, mbp = screen(1, "MSI MD342CQP"), screen(2, "Built-in Retina Display")
 primary = msi
 
+local tapping
 hs = {
+  execute = function(command)
+    tapping = command:find("Clicking %-bool true") ~= nil
+  end,
   application = {
     applicationsForBundleID = function(bundleID)
       if running and bundleID == "com.GGG.PathOfExile2" then
@@ -82,6 +86,7 @@ hs = {
 package.path = os.getenv("MODULE_DIR") .. "/?.lua;" .. package.path
 require("game_display").start()
 assert(primary == mbp, "no game: built-in screen is main")
+assert(tapping == true, "no game: tap to click")
 
 running = true
 onApp(nil, 1, {
@@ -90,6 +95,7 @@ onApp(nil, 1, {
   end,
 })
 assert(primary == msi, "game launched: MSI is main")
+assert(tapping == false, "game launched: tap to click")
 
 running = false
 onApp(nil, 2, {
@@ -98,6 +104,7 @@ onApp(nil, 2, {
   end,
 })
 assert(primary == mbp, "game quit: built-in screen is main")
+assert(tapping == true, "game quit: tap to click")
 LUA
 
-echo "PASS: main display follows the running game"
+echo "PASS: display and tap to click follow the running game"

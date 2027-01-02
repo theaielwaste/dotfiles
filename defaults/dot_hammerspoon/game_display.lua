@@ -1,5 +1,5 @@
--- Make the MSI the main display while a game is running,
--- and the built-in MacBook screen the main display otherwise.
+-- While a game is running: the MSI is the main display and one-finger tap
+-- to click is off. Otherwise: the built-in screen is main and tapping is on.
 
 local M = {}
 
@@ -19,8 +19,25 @@ local function gameRunning()
   return false
 end
 
+-- macOS keeps tap to click in three places; activateSettings applies it live.
+local function setTapToClick(enabled)
+  local bool, int = tostring(enabled), enabled and 1 or 0
+  hs.execute(table.concat({
+    "defaults write com.apple.AppleMultitouchTrackpad Clicking -bool " .. bool,
+    "defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool " .. bool,
+    "defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int " .. int,
+    "/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u",
+  }, " && "))
+end
+
 function M.apply()
-  local screen = hs.screen.find(gameRunning() and gameScreen or idleScreen)
+  local playing = gameRunning()
+  if playing ~= M.tapOff then
+    setTapToClick(not playing)
+    M.tapOff = playing
+  end
+
+  local screen = hs.screen.find(playing and gameScreen or idleScreen)
   -- A missing screen (undocked, lid closed) leaves the layout alone.
   if screen and screen:id() ~= hs.screen.primaryScreen():id() then
     screen:setPrimary()
