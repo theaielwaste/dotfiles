@@ -1,0 +1,41 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.homeDir "/Users/fr1v") }}
+#!/bin/bash
+set -u
+
+share=/Volumes/usbshare2
+root="$share/ai"
+
+mounted() {
+  /sbin/mount | /usr/bin/grep -Eq '^//[^ ]+/usbshare2 on /Volumes/usbshare2 \(smbfs,'
+}
+
+# Wait up to ten minutes for Hammerspoon to mount the NAS.
+deadline=$((SECONDS + 600))
+until mounted; do
+  if (( SECONDS >= deadline )); then
+    echo "$(date '+%Y-%m-%d %H:%M:%S') Timed out waiting for $share; Ollama not started." >&2
+    exit 1
+  fi
+  /bin/sleep 3
+done
+
+for dir in ollama llama.cpp huggingface boltai; do
+  if ! /bin/mkdir -p "$root/$dir"; then
+    echo "Cannot create $root/$dir; Ollama not started." >&2
+    exit 1
+  fi
+done
+
+export OLLAMA_MODELS="$root/ollama"
+export LLAMA_CACHE="$root/llama.cpp"
+export HF_HOME="$root/huggingface"
+
+/bin/launchctl setenv OLLAMA_MODELS "$OLLAMA_MODELS"
+/bin/launchctl setenv LLAMA_CACHE "$LLAMA_CACHE"
+/bin/launchctl setenv HF_HOME "$HF_HOME"
+
+export OLLAMA_HOST=127.0.0.1:11434
+cd "$HOME" || exit 1
+echo "$(date '+%Y-%m-%d %H:%M:%S') Starting Ollama with OLLAMA_MODELS=$OLLAMA_MODELS"
+exec /opt/homebrew/bin/ollama serve
+{{- end }}

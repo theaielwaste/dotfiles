@@ -1,0 +1,10 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.homeDir "/Users/fr1v") }}
+# Local AI model storage on TheAielWaste usbshare2.
+# Keep pointing at the NAS even when it is offline so downloads do not split
+# between the Mac and the NAS. The LaunchAgent waits for the share at login.
+if [[ "$OSTYPE" == darwin* && "$HOME" == /Users/fr1v ]]; then
+  export OLLAMA_MODELS="/Volumes/usbshare2/ai/ollama"
+  export LLAMA_CACHE="/Volumes/usbshare2/ai/llama.cpp"
+  export HF_HOME="/Volumes/usbshare2/ai/huggingface"
+fi
+{{- end }}

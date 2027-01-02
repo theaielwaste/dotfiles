@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# ai-models-nas: {{ include "private_Library/LaunchAgents/com.theaielwaste.ai-models.plist.tmpl" | sha256sum }} {{ include "dot_local/bin/executable_ai-models-nas.tmpl" | sha256sum }}
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.homeDir "/Users/fr1v") }}
+set -euo pipefail
+label="com.theaielwaste.ai-models"
+domain="gui/$(id -u)"
+plist="$HOME/Library/LaunchAgents/$label.plist"
+account_home="$(dscl . -read "/Users/$(id -un)" NFSHomeDirectory 2>/dev/null | sed -n 's/^NFSHomeDirectory: //p')"
+if [[ -z "$account_home" || ! "$HOME" -ef "$account_home" ]]; then
+  exit 0
+fi
+launchctl bootout "$domain/$label" >/dev/null 2>&1 || true
+mkdir -p "$HOME/Library/Logs"
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  launchctl print "$domain/$label" >/dev/null 2>&1 || break
+  sleep 0.5
+done
+launchctl enable "$domain/$label" || true
+launchctl bootstrap "$domain" "$plist"
+{{- end }}
